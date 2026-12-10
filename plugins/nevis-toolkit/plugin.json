@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "nevis-toolkit",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "nevis 的 Claude Code 工具集：方法论、需求收敛、方案设计与交付治理类技能。",
   "author": {
     "name": "helix-nevis",
