@@ -96,7 +96,7 @@ jobs:
                               errors.append("marketplace entry version disagrees with plugin.json")
 
           # --- plugin agent and eval structure ---
-          agent = plugin_dir / "agents" / "solution-auditor.md"
+          agent = plugin_dir / "io.github.helix-nevis.claude-code" / "agents" / "solution-auditor.md"
           if not agent.is_file():
               errors.append("solution-auditor agent is missing")
           else:
@@ -105,7 +105,7 @@ jobs:
                   errors.append("solution-auditor frontmatter name is missing")
               if not re.search(r"(?m)^tools: Read, Glob, Grep$", agent_text):
                   errors.append("solution-auditor must use the explicit read-only tool allowlist")
-          eval_root = plugin_dir / "evals"
+          eval_root = plugin_dir / "io.github.helix-nevis.claude-code" / "evals"
           if not eval_root.is_dir():
               errors.append("plugin evals directory is missing")
           else:
@@ -180,3 +180,5 @@ jobs:
         run: node plugins/nevis-toolkit/scripts/test-context.mjs
       - name: Test project configuration
         run: node plugins/nevis-toolkit/scripts/test-project.mjs
+      - name: Validate portable manifest and compatibility bridge
+        run: node plugins/nevis-toolkit/scripts/validate-portable.mjs

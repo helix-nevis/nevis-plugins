@@ -19,9 +19,10 @@
     "delivery"
   ],
   "agents": [
-    "./agents/solution-auditor.md"
+    "./io.github.helix-nevis.claude-code/agents/solution-auditor.md"
   ],
   "experimental": {
-    "evals": "./evals"
-  }
+    "evals": "./io.github.helix-nevis.claude-code/evals"
+  },
+  "hooks": "./io.github.helix-nevis.claude-code/hooks/hooks.json"
 }

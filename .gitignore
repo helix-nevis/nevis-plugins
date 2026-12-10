@@ -24,7 +24,7 @@ Thumbs.db
 **/.proj/sources/*.sqlite3-shm
 
 # Generated plugin eval results
-plugins/nevis-toolkit/evals/results/
+plugins/nevis-toolkit/io.github.helix-nevis.claude-code/evals/results/
 
 # Local project path mappings
 **/.proj/project.local.json

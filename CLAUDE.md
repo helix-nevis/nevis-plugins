@@ -15,7 +15,8 @@
 ## 正式内容位置
 
 - 市场清单：修改 `.claude-plugin/marketplace.json`。
-- 插件清单：修改 `plugins/nevis-toolkit/.claude-plugin/plugin.json`。
+- 标准插件清单：`plugins/nevis-toolkit/plugin.json`，公共元数据的权威入口。
+- Claude 兼容桥：`plugins/nevis-toolkit/.claude-plugin/plugin.json`，公共元数据须与标准清单相同；扩展配置与 `io.github.helix-nevis.claude-code/configuration.json` 保持一致。
 - 技能执行主干：修改 `plugins/nevis-toolkit/skills/solution-delivery-loop/SKILL.md`。
 - 具体方法、字段和检查表：修改该技能目录下的 `references/`。
 - 方法论解释：修改 `methodology/solution-delivery-loop.md`。
@@ -24,6 +25,8 @@
 `.claude-plugin/` 下的两份清单是插件与市场元数据，不是构建产物。不要在仓库根目录创建第二份 `SKILL.md`，不要恢复 src、dist、adapter 或构建发布链。
 
 ## 插件布局约束
+
+标准能力位于 skills/，Claude 专用 agents、hooks、evals 位于 io.github.helix-nevis.claude-code/。旧 .claude-plugin 是原客户端兼容桥；严格分发由 export-portable.mjs 排除此桥，不重新建立旧根目录组件副本。修改清单后运行 scripts/validate-portable.mjs 检查同步和路径包含性。
 
 - 每个技能的 `SKILL.md` 必须位于 `skills/<name>/` 下，与 `references/` 同级。
 - 技能内部引用使用相对于 `SKILL.md` 的路径，移动技能目录后仍须有效。

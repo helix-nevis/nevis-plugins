@@ -1,8 +1,9 @@
 # 方法论正文
 
-`solution-delivery-loop.md` 是方案收敛与交付闭环工作法的完整说明，面向希望理解、评审和改进方法的人。
+- [方案收敛与交付闭环工作法](solution-delivery-loop.md)：从现状、需求和方案走向规划与交付。
+- [项目复盘方法](project-retrospective.md)：通过事实盘点、归纳分析、分层提炼和逻辑汇总，还原演进、状态、决策与可复用经验。
 
-正式技能位于 `plugins/nevis-toolkit/skills/solution-delivery-loop/`：`SKILL.md` 提供执行主干，`references/` 提供按需读取的操作细则。该目录是 Claude Code 插件 `nevis-toolkit` 中的技能，通过市场 `nevis-plugins` 分发。
+两套方法分别对应插件 `nevis-toolkit` 中的独立技能：`solution-delivery-loop` 与 `project-retrospective`。各自的 `SKILL.md` 提供执行主干，`references/` 提供按需读取的细则；执行内容随插件分发，不依赖本目录正文。
 
 正文维护工具无关的概念、方法、协作原则、信息职责及完成条件。固定目录、配置格式、环境变量、Hook、工具调用与角色配置由技能细则和脚本说明承载，不反向复制进方法论正文。
 

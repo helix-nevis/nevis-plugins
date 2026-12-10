@@ -1,6 +1,6 @@
 # 工作法概念上下文加载
 
-插件启用后，通过 `hooks/hooks.json` 的 `SessionStart` command Hook 调用 `inject-context.ts`。运行要求与捕获脚本相同：Node.js 22.18+，直接执行 TypeScript，无额外依赖或模型调用。
+插件启用后，通过 `io.github.helix-nevis.claude-code/hooks/hooks.json` 的 `SessionStart` command Hook 调用 `inject-context.ts`。运行要求与捕获脚本相同：Node.js 22.18+，直接执行 TypeScript，无额外依赖或模型调用。
 
 Hook 不设 matcher，覆盖官方 SessionStart 的 startup、resume、clear、compact、fork 来源。脚本从自身位置解析技能目录中的 `references/shared-language.md`，通过 `hookSpecificOutput.additionalContext` 注入全文；不依赖 cwd，不写数据库或项目文件。该文件是唯一概念正文，Skill 提供入口与缺少上下文时的读取回退。
 

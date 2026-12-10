@@ -30,6 +30,30 @@
 
 实际使用不必完整走完六步。先判断本轮需要解决的问题，只执行相关步骤。
 
+## Agent Plugins 1.0 兼容
+
+标准插件根目录是 `plugins/nevis-toolkit/`，不是市场仓库根。根 `plugin.json` 声明 Agent Plugins 1.0.0 schema，公共能力在 `skills/`。当前包含 solution-delivery-loop 和 project-retrospective 两个技能。
+
+Claude 专用 Hook、审计 agent 和评测移至 `io.github.helix-nevis.claude-code/`，扩展配置由该命名空间维护；标准客户端可忽略未实现的扩展。Hook、角色工具限制、CLAUDE_ENV_FILE 与评测不是标准的跨客户端能力。
+
+源码额外保留 `.claude-plugin/plugin.json` 作为现有 Claude Code 的兼容桥，并校验其公共元数据与标准清单一致。它不是规范 §8 的命名空间文件，因此源码兼容目录不宣称严格满足全部文件布局要求。需要严格分发入口时，使用导出工具排除该旧入口：
+
+```bash
+node plugins/nevis-toolkit/scripts/export-portable.mjs /absolute/new-output-directory
+```
+
+导出到新目录，不覆盖源文件；标准包仍保留命名空间扩展，客户端只有显式实现该扩展才会启用它。未声明任何 MCP 服务，因此不创建空 mcp.json。规范不规定市场或安装命令，下面的市场安装方式仅适用于 Claude Code。
+
+本地校验：
+
+```bash
+node plugins/nevis-toolkit/scripts/validate-portable.mjs
+```
+
+该检查覆盖本仓库的清单字段、技能必填元数据、路径包含性与兼容桥一致性，不是通用客户端一致性认证，也不证明其他客户端的实际运行行为。
+
+规范：[Agent Plugins 1.0](https://agent-plugins.org/specification)、[Agent Skills](https://agentskills.io/specification)。
+
 ## 安装
 
 ### 通过市场安装（推荐）
@@ -112,6 +136,8 @@ Copy-Item -Recurse -Force `
 │   └── marketplace.json          # 市场清单：列出插件及来源
 ├── plugins/
 │   └── nevis-toolkit/            # 插件根
+│       ├── plugin.json           # Agent Plugins 1.0 标准清单
+│       ├── io.github.helix-nevis.claude-code/ # 客户端扩展
 │       ├── .claude-plugin/
 │       │   └── plugin.json       # 插件清单：名称、版本、元数据
 │       └── skills/

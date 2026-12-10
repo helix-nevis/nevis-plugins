@@ -1,0 +1,10 @@
+{
+  "displayName": "nevis 工具集",
+  "agents": [
+    "./io.github.helix-nevis.claude-code/agents/solution-auditor.md"
+  ],
+  "hooks": "./io.github.helix-nevis.claude-code/hooks/hooks.json",
+  "experimental": {
+    "evals": "./io.github.helix-nevis.claude-code/evals"
+  }
+}
