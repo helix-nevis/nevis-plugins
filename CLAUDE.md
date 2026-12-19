@@ -2,7 +2,7 @@
 
 ## 仓库职责
 
-本仓库同时是 Claude Code 插件市场 `nevis-plugins` 及其首个插件 `nevis-toolkit` 的源码。它不是使用该方法的具体项目，不存放项目需求、实施代码、业务数据或过程日志。
+本仓库同时是 Claude Code 插件市场 `nevis-plugins` 及其首个插件 `nevis-toolkit` 的源码。它不是使用该方法的具体项目，不存放项目需求、实施代码、业务数据或过程日志；插件自身分发的可执行脚本属于插件内容。
 
 ## 命名分层
 
@@ -17,9 +17,9 @@
 - 市场清单：修改 `.claude-plugin/marketplace.json`。
 - 标准插件清单：`plugins/nevis-toolkit/plugin.json`，公共元数据的权威入口。
 - Claude 兼容桥：`plugins/nevis-toolkit/.claude-plugin/plugin.json`，公共元数据须与标准清单相同；扩展配置与 `io.github.helix-nevis.claude-code/configuration.json` 保持一致。
-- 技能执行主干：修改 `plugins/nevis-toolkit/skills/solution-delivery-loop/SKILL.md`。
+- 技能执行主干：修改 `plugins/nevis-toolkit/skills/<skill>/SKILL.md`；新增技能在插件内追加技能目录。
 - 具体方法、字段和检查表：修改该技能目录下的 `references/`。
-- 方法论解释：修改 `methodology/solution-delivery-loop.md`。
+- 方法论解释：修改 `methodology/<method>.md`，与 `skills/<skill>/` 一一对应。
 - 项目介绍和安装说明：修改根目录 `README.md`。
 
 `.claude-plugin/` 下的两份清单是插件与市场元数据，不是构建产物。不要在仓库根目录创建第二份 `SKILL.md`，不要恢复 src、dist、adapter 或构建发布链。

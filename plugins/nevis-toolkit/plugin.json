@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "nevis-toolkit",
-  "version": "0.7.0",
-  "description": "nevis 的 Claude Code 工具集：方法论、需求收敛、方案设计与交付治理类技能。",
+  "version": "0.8.0",
+  "description": "nevis 的 Claude Code 工具集：方法论、需求收敛、方案设计与交付治理，以及个人知识与行动体系技能。",
   "author": {
     "name": "helix-nevis",
     "url": "https://github.com/helix-nevis"
@@ -16,7 +16,8 @@
     "solution-design",
     "audit",
     "planning",
-    "delivery"
+    "delivery",
+    "personal-knowledge"
   ],
   "extensions": {
     "io.github.helix-nevis.claude-code": {

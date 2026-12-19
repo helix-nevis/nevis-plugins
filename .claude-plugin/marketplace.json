@@ -1,7 +1,7 @@
 {
   "name": "nevis-plugins",
   "description": "nevis 的 Claude Code 插件市场：方法论、需求与方案治理类工具。",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "owner": {
     "name": "helix-nevis",
     "url": "https://github.com/helix-nevis"
@@ -10,7 +10,7 @@
     {
       "name": "nevis-toolkit",
       "source": "./plugins/nevis-toolkit",
-      "description": "nevis 工具集：以“方案收敛与交付闭环工作法”为核心，覆盖需求梳理、方案设计、方案审计、工作规划与交付复核，后续将加入具体项目开发类技能。",
+      "description": "nevis 工具集：以“方案收敛与交付闭环工作法”为核心，覆盖需求梳理、方案设计、方案审计、工作规划与交付复核，另含项目复盘与个人知识与行动体系技能。",
       "category": "methodology",
       "tags": [
         "methodology",

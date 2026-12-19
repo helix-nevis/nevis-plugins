@@ -6,9 +6,9 @@
 
 - 市场标识：`nevis-plugins`
 - 首个插件：`nevis-toolkit`
-- 插件内技能：`solution-delivery-loop`
+- 插件内技能：`solution-delivery-loop`、`project-retrospective`、`personal-knowledge-action-system`
 - [完整方法论正文](methodology/solution-delivery-loop.md)：解释方法、原则与产物结构；
-- [插件技能正文](plugins/nevis-toolkit/skills/solution-delivery-loop/SKILL.md)：可直接安装的执行内容。
+- [插件技能正文](plugins/nevis-toolkit/skills/solution-delivery-loop/SKILL.md)：可直接安装的执行内容；同一插件下另有 [personal-knowledge-action-system](plugins/nevis-toolkit/skills/personal-knowledge-action-system/SKILL.md)。
 
 ## 工作法能解决什么
 
@@ -32,7 +32,7 @@
 
 ## Agent Plugins 1.0 兼容
 
-标准插件根目录是 `plugins/nevis-toolkit/`，不是市场仓库根。根 `plugin.json` 声明 Agent Plugins 1.0.0 schema，公共能力在 `skills/`。当前包含 solution-delivery-loop 和 project-retrospective 两个技能。
+标准插件根目录是 `plugins/nevis-toolkit/`，不是市场仓库根。根 `plugin.json` 声明 Agent Plugins 1.0.0 schema，公共能力在 `skills/`。当前包含 solution-delivery-loop、project-retrospective 和 personal-knowledge-action-system 三个技能。
 
 Claude 专用 Hook、审计 agent 和评测移至 `io.github.helix-nevis.claude-code/`，扩展配置由该命名空间维护；标准客户端可忽略未实现的扩展。Hook、角色工具限制、CLAUDE_ENV_FILE 与评测不是标准的跨客户端能力。
 
@@ -99,6 +99,15 @@ Copy-Item -Recurse -Force `
 
 复制后命令为 `/solution-delivery-loop`，不带前缀。
 
+个人知识与行动体系技能同样可以独立复制，捕获脚本随技能目录一起带走：
+
+```bash
+cp -R plugins/nevis-toolkit/skills/personal-knowledge-action-system \
+  /path/to/project/.claude/skills/
+```
+
+复制后命令为 `/personal-knowledge-action-system`。数据根与平台接线不在复制范围内，需要按技能里的接线说明自行建立。
+
 ### 版本提示
 
 插件清单固定了 `version`。维护者每次发布必须同时更新插件清单中的版本号并打 Git 标签，否则已安装的用户不会收到更新。
@@ -129,6 +138,13 @@ Copy-Item -Recurse -Force `
 不提前细化未来批次，也不要开始编码。
 ```
 
+处理收件箱或查询行动（个人知识与行动体系技能）：
+
+```text
+/nevis-toolkit:personal-knowledge-action-system
+收件箱有什么
+```
+
 ## 仓库结构
 
 ```text
@@ -141,9 +157,14 @@ Copy-Item -Recurse -Force `
 │       ├── .claude-plugin/
 │       │   └── plugin.json       # 插件清单：名称、版本、元数据
 │       └── skills/
-│           └── solution-delivery-loop/
-│               ├── SKILL.md      # 执行主干、硬约束与细则导航
-│               └── references/   # 按需读取的完整操作细则
+│           ├── solution-delivery-loop/
+│           │   ├── SKILL.md      # 执行主干、硬约束与细则导航
+│           │   └── references/   # 按需读取的完整操作细则
+│           ├── project-retrospective/
+│           └── personal-knowledge-action-system/
+│               ├── SKILL.md
+│               ├── references/
+│               └── scripts/capture.mjs
 ├── methodology/                  # 方法论完整说明
 ├── README.md                     # 项目与安装入口
 ├── CHANGELOG.md                  # 版本变化
@@ -153,7 +174,7 @@ Copy-Item -Recurse -Force `
 
 ## 维护与版本
 
-1. 直接修改 `plugins/nevis-toolkit/skills/solution-delivery-loop/` 下的 `SKILL.md` 与 `references/`。
+1. 直接修改 `plugins/nevis-toolkit/skills/<skill>/` 下的 `SKILL.md` 与 `references/`。
 2. 方法论负责完整解释，插件技能负责执行；所有影响行为的规则必须进入技能本体或其 references。
 3. 修改核心方法时逐条审阅正文与技能，不依赖关键词检查证明语义一致。
 4. 发布新版本时同时更新 `CHANGELOG.md`、插件清单的 `version` 和 Git 标签。
