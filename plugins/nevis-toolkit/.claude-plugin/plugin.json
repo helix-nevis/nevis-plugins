@@ -1,8 +1,8 @@
 {
   "name": "nevis-toolkit",
   "displayName": "nevis 工具集",
-  "description": "nevis 的 Claude Code 工具集：方法论、需求收敛、方案设计与交付治理，以及个人知识与行动体系技能。",
-  "version": "0.8.0",
+  "description": "nevis 工具集：认知驱动工程 CDE、项目复盘、个人知识与行动体系，以及旧版交付工作法。",
+  "version": "0.9.0",
   "author": {
     "name": "helix-nevis",
     "url": "https://github.com/helix-nevis"
@@ -17,7 +17,8 @@
     "audit",
     "planning",
     "delivery",
-    "personal-knowledge"
+    "personal-knowledge",
+    "cde"
   ],
   "agents": [
     "./io.github.helix-nevis.claude-code/agents/solution-auditor.md"

@@ -1,14 +1,14 @@
-# 方案收敛与交付闭环工作法
+# nevis 工具集
 
-把影响执行的不确定性逐步转化为已对齐、可验证的结论，让智能体按明确依据推进常规工作，让人只处理关键取舍、矛盾与授权事项。
+以认知驱动工程（CDE）组织真实结果交付，另含项目复盘与个人知识行动技能。
 
 本仓库同时是 **Claude Code 插件市场（marketplace）** 和其中第一个插件的源码仓库：
 
 - 市场标识：`nevis-plugins`
 - 首个插件：`nevis-toolkit`
-- 插件内技能：`solution-delivery-loop`、`project-retrospective`、`personal-knowledge-action-system`
-- [完整方法论正文](methodology/solution-delivery-loop.md)：解释方法、原则与产物结构；
-- [插件技能正文](plugins/nevis-toolkit/skills/solution-delivery-loop/SKILL.md)：可直接安装的执行内容；同一插件下另有 [personal-knowledge-action-system](plugins/nevis-toolkit/skills/personal-knowledge-action-system/SKILL.md)。
+- 插件内技能：`cde`、`project-retrospective`、`personal-knowledge-action-system`；旧 `solution-delivery-loop` 保留显式兼容入口
+- [CDE V1.6 方法论](methodology/cde.md)：解释方法、原则与产物结构；
+- [CDE 插件技能](plugins/nevis-toolkit/skills/cde/SKILL.md)：可直接安装的执行内容；同一插件下另有 [personal-knowledge-action-system](plugins/nevis-toolkit/skills/personal-knowledge-action-system/SKILL.md)。
 
 ## 工作法能解决什么
 
@@ -21,18 +21,13 @@
 - 执行偏差没有回到正确的事实源；
 - 测试通过被误认为业务目标已经达成。
 
-工作法主线：
+CDE 主线：目标与差距 → 最小有效行动 → 真实验证 → 交付和续接。各活动按需进入，不是审批阶段。
 
-```text
-现状盘点 → 需求梳理与统一语言 → 方案设计
-       → 方案审计 → 工作规划 → 任务派发与执行反馈
-```
-
-实际使用不必完整走完六步。先判断本轮需要解决的问题，只执行相关步骤。
+首次使用或更换平台，请阅读 [初始化与宿主适配](plugins/nevis-toolkit/skills/cde/references/06-team-initialization.md) 与 [宿主机制指南](plugins/nevis-toolkit/skills/cde/references/host-adaptation.md)，按实际能力选择单会话、主子会话或团队。不会仅因安装而自动建立团队。
 
 ## Agent Plugins 1.0 兼容
 
-标准插件根目录是 `plugins/nevis-toolkit/`，不是市场仓库根。根 `plugin.json` 声明 Agent Plugins 1.0.0 schema，公共能力在 `skills/`。当前包含 solution-delivery-loop、project-retrospective 和 personal-knowledge-action-system 三个技能。
+标准插件根目录是 `plugins/nevis-toolkit/`，不是市场仓库根。根 `plugin.json` 声明 Agent Plugins 1.0.0 schema，公共能力在 `skills/`。当前包含 cde、project-retrospective、personal-knowledge-action-system 及旧版 solution-delivery-loop 四个技能。旧方法不再由 Hook 默认注入；有明确旧方法需求时显式调用。
 
 Claude 专用 Hook、审计 agent 和评测移至 `io.github.helix-nevis.claude-code/`，扩展配置由该命名空间维护；标准客户端可忽略未实现的扩展。Hook、角色工具限制、CLAUDE_ENV_FILE 与评测不是标准的跨客户端能力。
 
@@ -70,7 +65,7 @@ claude plugin install nevis-toolkit@nevis-plugins
 
 或在会话内使用 `/plugin marketplace add helix-nevis/nevis-plugins`，再从 `/plugin` 面板安装。
 
-安装后技能命令为 `/nevis-toolkit:solution-delivery-loop`。命令由“插件名:技能名”组成，以后往这个插件里增加别的技能时，只需在 `skills/` 下新增目录，安装命令和插件标识都不用变。
+安装后技能命令为 `/nevis-toolkit:cde`。命令由“插件名:技能名”组成，以后往这个插件里增加别的技能时，只需在 `skills/` 下新增目录，安装命令和插件标识都不用变。
 
 本地开发时，可直接加载工作副本而不安装：
 
@@ -85,7 +80,7 @@ claude --plugin-dir ./plugins/nevis-toolkit
 如果不需要插件机制，也可以只复制技能目录：
 
 ```bash
-cp -R plugins/nevis-toolkit/skills/solution-delivery-loop \
+cp -R plugins/nevis-toolkit/skills/cde \
   /path/to/project/.claude/skills/
 ```
 
@@ -93,11 +88,11 @@ Windows PowerShell：
 
 ```powershell
 Copy-Item -Recurse -Force `
-  plugins/nevis-toolkit/skills/solution-delivery-loop `
+  plugins/nevis-toolkit/skills/cde `
   <目标项目>/.claude/skills/
 ```
 
-复制后命令为 `/solution-delivery-loop`，不带前缀。
+复制后命令为 `/cde`，不带前缀。其他宿主将整个 `cde/` 放入其实际支持的 Skill 目录；如只支持项目指令或文件加载，从 `SKILL.md` 入口读取。不要默认使用 Claude 专用命令或 Hook。
 
 个人知识与行动体系技能同样可以独立复制，捕获脚本随技能目录一起带走：
 
@@ -114,10 +109,18 @@ cp -R plugins/nevis-toolkit/skills/personal-knowledge-action-system \
 
 ## 使用示例
 
+首次启动或接管项目：
+
+```text
+/nevis-toolkit:cde
+使用 CDE 接管当前项目。确认当前宿主真正可用的执行、委派和回传机制，
+继承项目有效资料与成果，选择最小协作方式，并推进当前已授权的真实交付目标。
+```
+
 只梳理需求，不进入开发：
 
 ```text
-/nevis-toolkit:solution-delivery-loop
+/nevis-toolkit:cde
 请使用这套工作法，先盘点影响当前判断的现有资产，
 再帮助我收敛本次需求。本轮只讨论需求，不进入开发。
 ```
@@ -125,7 +128,7 @@ cp -R plugins/nevis-toolkit/skills/personal-knowledge-action-system \
 审计已有方案：
 
 ```text
-/nevis-toolkit:solution-delivery-loop
+/nevis-toolkit:cde
 请审计 docs/ 下的当前方案，重点检查需求覆盖、状态一致性、
 外部能力证据和阻断实施的问题。不要自行修改核心范围。
 ```
@@ -133,7 +136,7 @@ cp -R plugins/nevis-toolkit/skills/personal-knowledge-action-system \
 规划当前批次：
 
 ```text
-/nevis-toolkit:solution-delivery-loop
+/nevis-toolkit:cde
 请将已确认方案拆成规划级工作项，明确当前批次、依赖、验收和授权事项，
 不提前细化未来批次，也不要开始编码。
 ```
@@ -157,9 +160,10 @@ cp -R plugins/nevis-toolkit/skills/personal-knowledge-action-system \
 │       ├── .claude-plugin/
 │       │   └── plugin.json       # 插件清单：名称、版本、元数据
 │       └── skills/
-│           ├── solution-delivery-loop/
+│           ├── cde/
 │           │   ├── SKILL.md      # 执行主干、硬约束与细则导航
 │           │   └── references/   # 按需读取的完整操作细则
+│           ├── solution-delivery-loop/ # 旧版兼容
 │           ├── project-retrospective/
 │           └── personal-knowledge-action-system/
 │               ├── SKILL.md
